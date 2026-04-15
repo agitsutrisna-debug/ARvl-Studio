@@ -1,0 +1,178 @@
+.no-sidebar .main-content {
+    margin-left: 0;
+    padding: 120px 20px 40px;
+}
+
+.welcome-wrap {
+    width: 100%;
+    margin: 0;
+    display: grid;
+    gap: 18px;
+}
+
+.welcome-hero {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.09);
+}
+
+.welcome-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.logo-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #4b7bec, #6fa3ff);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    box-shadow: 0 10px 22px rgba(75, 123, 236, 0.3);
+}
+
+.logo-text h2 {
+    font-size: 20px;
+    color: #1f2937;
+    font-weight: 800;
+}
+
+.logo-text small {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.welcome-title {
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.2;
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.welcome-description {
+    max-width: 650px;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.welcome-action {
+    margin-top: 18px;
+}
+
+.welcome-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 14px;
+    padding: 11px 17px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.welcome-button.primary {
+    background: linear-gradient(135deg, #4b7bec, #6fa3ff);
+    color: #fff;
+    box-shadow: 0 12px 24px rgba(75, 123, 236, 0.28);
+}
+
+.welcome-button.primary:hover {
+    transform: translateY(-2px);
+}
+
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(188px, 1fr));
+    gap: 12px;
+}
+
+.stat-box {
+    position: relative;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    border-radius: 18px;
+    padding: 16px 16px 16px 18px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+}
+
+.stat-box::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    border-radius: 18px 0 0 18px;
+}
+
+.stat-box.total::before { background: linear-gradient(180deg, #4b7bec, #8db3ff); }
+.stat-box.pending::before { background: linear-gradient(180deg, #f59e0b, #fbbf24); }
+.stat-box.progress::before { background: linear-gradient(180deg, #4b7bec, #6fa3ff); }
+.stat-box.done::before { background: linear-gradient(180deg, #10b981, #34d399); }
+.stat-box.expired::before { background: linear-gradient(180deg, #ef4444, #f87171); }
+
+.stat-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.stat-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    background: #eef4ff;
+    color: #4b7bec;
+}
+
+.stat-box.pending .stat-icon { background: #fff5df; color: #d97706; }
+.stat-box.done .stat-icon { background: #e8f9ef; color: #0f9f66; }
+.stat-box.expired .stat-icon { background: #fee2e2; color: #dc2626; }
+
+.stat-box small {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.stat-box strong {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.stat-box p {
+    margin-top: 5px;
+    color: #7b8598;
+    font-size: 12px;
+}
+
+@media (max-width: 640px) {
+    .main-content {
+        padding: 100px 16px 24px;
+    }
+
+    .no-sidebar .main-content {
+        padding: 100px 14px 24px;
+    }
+
+    .welcome-hero {
+        padding: 22px;
+    }
+}

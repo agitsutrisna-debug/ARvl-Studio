@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Login</title>
+
+    
+    <link rel="icon" type="image/png" href="{{ asset('arvlstudio.png') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ asset('css/auth/login.css') }}"> 
+</head>
+<body>
+    <div class="card">
+
+        <!-- logo aplikasi -->
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-book-reader"></i>
+            </div>
+            <h2>ARvl Studio</h2>
+        </div>
+
+        <p class="subtitle">Selamat datang di ARvl Studio </p>
+        <p class="subtitle">Selamat datang di ARvl Studio </p>
+
+        <!-- form login -->
+        <form action="/login" method="POST">
+            @csrf 
+
+            @error('email')
+                <small class="text-danger">{{ $message }}</small>
+            @enderror
+            
+            <div class="input-group">
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="email" class="form-control" name="email" placeholder="Email" required>
+            </div>
+
+            @error('password')
+                <small class="text-danger">{{ $message }}</small>
+            @enderror
+
+            <div class="input-group">
+                <i class="fas fa-lock input-icon"></i>
+                <input id="password" type="password" class="form-control" name="password" placeholder="Password" required>
+
+                <span class="toggle-password" data-target="#password">
+                    <i class="fas fa-eye"></i>
+                </span>
+            </div>
+
+            <button class="btn-primary" type="submit">Login</button>
+        </form>
+
+        <p class="footer-text">Don't have an account?</p>
+        <a href="/register" class="helper-link">Register Here!</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        const appSwal = (options = {}) => Swal.fire({
+            backdrop: 'rgba(15, 23, 42, 0.62)',
+            customClass: {
+                popup: 'app-swal-popup',
+                confirmButton: 'app-swal-confirm',
+                cancelButton: 'app-swal-cancel',
+            },
+            buttonsStyling: true,
+            showClass: {
+                popup: 'app-swal-show',
+                backdrop: 'app-swal-backdrop-show',
+            },
+            hideClass: {
+                popup: 'app-swal-hide',
+                backdrop: 'app-swal-backdrop-hide',
+            },
+            ...options,
+        });
+
+        const appToast = (title, icon = 'success', options = {}) => appSwal({
+            icon,
+            title,
+            confirmButtonText: 'OK',
+            timer: 2200,
+            timerProgressBar: true,
+            ...options,
+        });
+
+        @if (session('failed'))
+            appSwal({
+                icon: 'error',
+                title: 'Login Gagal',
+                text: @json(session('failed')),
+                confirmButtonText: 'OK'
+            });
+        @endif
+
+        @if (session('success'))
+            appToast(@json(session('success')), 'success');
+        @endif
+
+        @if ($errors->any())
+            appSwal({
+                icon: 'error',
+                title: 'Validasi Gagal',
+                html: @json(implode('<br>', $errors->all())),
+                confirmButtonText: 'Perbaiki'
+            });
+        @endif
+
+        // SHOW / HIDE PASSWORD
+        document.querySelectorAll('.toggle-password').forEach(toggle => {
+            const target = document.querySelector(toggle.dataset.target);
+            if (!target) return;
+
+            toggle.addEventListener('click', () => {
+                const isPassword = target.type === 'password';
+
+                target.type = isPassword ? 'text' : 'password';
+
+                const icon = toggle.querySelector('i');
+                icon.classList.toggle('fa-eye');
+                icon.classList.toggle('fa-eye-slash');
+            });
+        });
+    </script>
+    <style>
+        .swal2-popup.app-swal-popup {
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .swal2-confirm.app-swal-confirm,
+        .swal2-cancel.app-swal-cancel {
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            padding: 8px 16px !important;
+        }
+
+        .swal2-confirm.app-swal-confirm {
+            background: linear-gradient(135deg, #4b7bec, #6fa3ff) !important;
+        }
+
+        .swal2-cancel.app-swal-cancel {
+            background: #64748b !important;
+        }
+
+        .app-swal-show {
+            animation: appSwalZoomIn .2s ease-out;
+        }
+
+        .app-swal-hide {
+            animation: appSwalZoomOut .15s ease-in;
+        }
+
+        .app-swal-backdrop-show {
+            animation: appSwalFadeIn .2s ease-out;
+        }
+
+        .app-swal-backdrop-hide {
+            animation: appSwalFadeOut .15s ease-in;
+        }
+
+        @keyframes appSwalZoomIn {
+            from { transform: scale(.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes appSwalZoomOut {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(.95); opacity: 0; }
+        }
+
+        @keyframes appSwalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes appSwalFadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+
+</body>
+</html>

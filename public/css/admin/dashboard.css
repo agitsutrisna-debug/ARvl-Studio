@@ -1,0 +1,310 @@
+:root {
+    --admin-bg: rgba(255, 255, 255, 0.9);
+    --admin-border: rgba(255, 255, 255, 0.62);
+    --admin-border-soft: #dce6ff;
+    --admin-shadow: 0 18px 44px rgba(15, 23, 42, 0.09);
+    --admin-title: #1f2937;
+    --admin-muted: #6b7280;
+    --admin-primary: #4b7bec;
+    --admin-primary-soft: #eef4ff;
+}
+
+.main-content {
+    margin-left: 280px;
+    padding: 120px 24px 40px;
+}
+
+.welcome-wrap {
+    width: 100%;
+    margin: 0;
+    display: grid;
+    gap: 18px;
+}
+
+.welcome-hero {
+    position: relative;
+    background: var(--admin-bg);
+    border: 1px solid var(--admin-border);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: var(--admin-shadow);
+    overflow: hidden;
+}
+
+.welcome-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+.welcome-hero::after {
+    display: none;
+}
+
+.welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--admin-primary-soft);
+    color: var(--admin-primary);
+    border: 1px solid var(--admin-border-soft);
+    border-radius: 99px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.welcome-title {
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+    color: var(--admin-title);
+    margin-bottom: 10px;
+}
+
+.welcome-description {
+    max-width: 760px;
+    color: var(--admin-muted);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.welcome-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.welcome-points span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: rgba(238, 244, 255, 0.7);
+    border: 1px solid #dce6ff;
+    color: #4768a8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.welcome-points i {
+    color: var(--admin-primary);
+}
+
+.welcome-description {
+    max-width: 480px; /* dipersempit biar elegan */
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.welcome-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.welcome-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 14px;
+    padding: 11px 17px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.welcome-button.primary {
+    background: linear-gradient(135deg, #4b7bec, #6fa3ff);
+    color: #fff;
+    box-shadow: 0 12px 24px rgba(75, 123, 236, 0.28);
+}
+
+.welcome-button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px rgba(75, 123, 236, 0.3);
+}
+
+.welcome-button.secondary {
+    background: #f5f7ff;
+    border: 1px solid var(--admin-border-soft);
+    color: var(--admin-primary);
+}
+
+.welcome-button.secondary:hover {
+    background: #eef4ff;
+}
+
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(188px, 1fr));
+    gap: 12px;
+}
+
+.stat-box {
+    position: relative;
+    background: var(--admin-bg);
+    border: 1px solid var(--admin-border);
+    border-radius: 18px;
+    padding: 16px 16px 16px 18px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.stat-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    background: #eef4ff;
+    color: #4b7bec;
+}
+
+.stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
+}
+
+.stat-box::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    border-radius: 18px 0 0 18px;
+    background: linear-gradient(180deg, #4b7bec, #6fa3ff);
+}
+
+.stat-box {
+    position: relative;
+    background: var(--admin-bg);
+    border: 1px solid var(--admin-border);
+    border-radius: 18px;
+    padding: 16px 16px 16px 18px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.stat-box small {
+    display: block;
+    font-size: 12px;
+    color: var(--admin-muted);
+    margin-bottom: 6px;
+}
+
+.stat-box strong {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--admin-title);
+}
+
+.stat-box p {
+    margin-top: 5px;
+    color: #7b8598;
+    font-size: 12px;
+}
+
+.stat-box.users::before {
+    background: linear-gradient(180deg, #4b7bec, #8db3ff);
+}
+
+.stat-box.todos::before {
+    background: linear-gradient(180deg, #6366f1, #818cf8);
+}
+
+.stat-box.done::before {
+    background: linear-gradient(180deg, #10b981, #34d399);
+}
+
+.stat-box.in-progress::before {
+    background: linear-gradient(180deg, #4b7bec, #6fa3ff);
+}
+
+.stat-box.pending::before {
+    background: linear-gradient(180deg, #f59e0b, #fbbf24);
+}
+
+.stat-box.expired::before {
+    background: linear-gradient(180deg, #ef4444, #f87171);
+}
+
+.stat-box.done .stat-icon {
+    background: #e8f9ef;
+    color: #0f9f66;
+}
+
+.stat-box.in-progress .stat-icon {
+    background: #eef4ff;
+    color: #3b82f6;
+}
+
+.stat-box.pending .stat-icon {
+    background: #fff5df;
+    color: #d97706;
+}
+
+.stat-box.expired .stat-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        padding: 100px 16px 24px;
+    }
+
+    .welcome-wrap {
+        gap: 14px;
+    }
+
+    .welcome-hero {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .quick-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .welcome-points span {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 520px) {
+    .main-content {
+        margin-left: 0;
+        padding: 96px 14px 24px;
+    }
+
+    .welcome-title {
+        font-size: 24px;
+    }
+
+    .quick-stats {
+        grid-template-columns: 1fr;
+    }
+}
