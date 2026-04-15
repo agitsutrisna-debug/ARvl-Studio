@@ -18,7 +18,7 @@
         <div class="welcome-action">
             <a href="{{ route('admin.todos') }}" class="welcome-button primary">
                 <i class="fas fa-list-check"></i>
-                Kelola Tugas
+                Mengelola Tugas
             </a>
         </div>
     </section>
